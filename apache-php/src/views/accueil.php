@@ -3,90 +3,54 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Naturalisation — Escape Game Géographique</title>
+  <title>Procédure de Naturalisation — Escape Game</title>
+  <link rel="icon" href="/assets/icons/document.png" />
   <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
-  <style>
-    * { box-sizing: border-box; }
-    body { margin: 0; font-family: system-ui, -apple-system, sans-serif; height: 100vh; overflow: hidden; }
-    #app { display: flex; width: 100%; height: 100vh; }
-    #map { flex: 1; height: 100%; }
-    aside {
-      width: 360px;
-      padding: 16px;
-      overflow-y: auto;
-      border-left: 1px solid #ddd;
-      background: #fafafa;
-    }
-    h2, h3 { margin: 12px 0 8px; }
-    .subtitle { margin: 0 0 8px; color: #475569; font-size: 0.92rem; font-weight: 500; }
-    .hud { display: flex; justify-content: space-between; gap: 8px; background: #fff; padding: 10px; border-radius: 6px; border: 1px solid #e5e7eb; }
-    .item {
-      padding: 8px 10px;
-      border: 1px solid #cbd5e1;
-      border-radius: 6px;
-      margin-bottom: 8px;
-      cursor: pointer;
-      background: #fff;
-      display: flex;
-      align-items: center;
-      gap: 8px;
-    }
-    .item img { width: 24px; height: 24px; object-fit: contain; }
-    .item.selected { border-color: #1d4ed8; background: #eff6ff; font-weight: 600; }
-    .modal {
-      position: fixed;
-      inset: 0;
-      background: rgba(0, 0, 0, 0.5);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      z-index: 2000;
-    }
-    .modal-box {
-      background: #fff;
-      padding: 20px;
-      border-radius: 8px;
-      width: 380px;
-      max-width: 92vw;
-      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.25);
-    }
-    .modal-box input {
-      width: 100%;
-      padding: 8px 10px;
-      margin: 8px 0;
-      border: 1px solid #cbd5e1;
-      border-radius: 6px;
-    }
-    .error-msg { color: #b91c1c; font-size: 0.9rem; margin: 6px 0; }
-    .modal-actions { display: flex; gap: 8px; justify-content: flex-end; margin-top: 12px; }
-    button { padding: 8px 12px; border-radius: 6px; border: 1px solid #cbd5e1; background: #fff; cursor: pointer; }
-    button.primary { background: #1d4ed8; color: #fff; border-color: #1d4ed8; }
-  </style>
+  <link rel="stylesheet" href="/assets/css/style.css" />
 </head>
 <body>
   <div id="app">
     <div id="map"></div>
 
     <aside>
-      <h2>Procédure de Naturalisation</h2>
-      <p style="margin-top:0; color:#475569; font-size:0.9rem;">
-        Défi : boucler votre dossier avant 5 ans, le plus vite possible.
-      </p>
+      <div class="brand">
+        <div class="tricolor"></div>
+        <div>
+          <h1>Naturalisation</h1>
+          <small>Escape game géographique à Paris</small>
+        </div>
+      </div>
+
+      <div v-if="pseudoJoueur" class="player-pill">
+        Candidat : {{ pseudoJoueur }}
+      </div>
 
       <div class="hud">
-        <div><strong>Temps :</strong> {{ dureeSecondes }} s</div>
-        <div><strong>Score :</strong> {{ scoreCourant }} pts</div>
+        <div class="stat">
+          <span>Temps écoulé</span>
+          <strong>{{ tempsFormate }}</strong>
+        </div>
+        <div class="stat">
+          <span>Score estimé</span>
+          <strong>{{ scoreCourant }} pts</strong>
+        </div>
       </div>
 
-      <label style="display:flex; align-items:center; gap:8px; margin:12px 0; cursor:pointer;">
-        <input type="checkbox" v-model="tricheActive" @change="toggleHeatmap" />
-        Carte de chaleur (triche WMS)
+      <div class="hint-banner" v-if="directionCourante">
+        <strong>Prochaine destination</strong>
+        {{ directionCourante }}
+      </div>
+
+      <label class="toggle-wms">
+        <span>
+          <input type="checkbox" v-model="tricheActive" @change="toggleHeatmap" />
+          Carte de chaleur (WMS)
+        </span>
+        <small>-100 pts</small>
       </label>
 
-      <h3>Inventaire</h3>
-      <div v-if="inventaire.length === 0" style="color:#64748b; font-size:0.9rem;">
-        Aucun objet récupéré.
-      </div>
+      <h3>Inventaire ({{ inventaire.length }})</h3>
+      <div v-if="inventaire.length === 0" class="empty">Aucun justificatif récupéré.</div>
       <div
         v-for="obj in inventaire"
         :key="obj.id"
@@ -94,47 +58,80 @@
         :class="{ selected: objetSelectionneId === obj.id }"
         @click="objetSelectionneId = obj.id"
       >
-        <img v-if="obj.icone && obj.icone.url" :src="obj.icone.url" :alt="obj.nom" />
+        <img v-if="obj.icone && obj.icone.url" :src="urlIcone(obj.icone.url)" :alt="obj.nom" />
         <span>{{ obj.nom }}</span>
       </div>
 
       <h3>Hall of Fame (Top 10)</h3>
-      <ol style="padding-left:20px; margin:0;">
-        <li v-for="s in topScores" :key="s.id" style="margin-bottom:4px;">
-          <strong>{{ s.pseudo }}</strong> — {{ s.score }} pts ({{ s.duree_secondes }}s)
+      <ul class="leaderboard">
+        <li v-for="(s, idx) in topScores" :key="s.id">
+          <span>{{ idx + 1 }}. {{ s.pseudo }}</span>
+          <span>{{ s.score }} pts · {{ s.duree_secondes }}s</span>
         </li>
-      </ol>
+      </ul>
     </aside>
 
-    <div v-if="modale.ouverte" class="modal" @click.self="fermerModale">
+    <!-- Écran d'accueil : pseudo obligatoire avant de démarrer le chrono -->
+    <div v-if="!partieLancee" class="overlay">
       <div class="modal-box">
-        <h3 style="margin-top:0;">{{ modale.titre }}</h3>
+        <h2>Bienvenue dans la procédure</h2>
+        <p class="subtitle">Objectif : décrocher votre décret de naturalisation le plus vite possible.</p>
+        <p>Entrez votre pseudo pour lancer le chronomètre et commencer à Paris.</p>
+        <input
+          v-model="pseudoSaisi"
+          maxlength="60"
+          placeholder="Votre pseudo (ex. Koffi_18M)"
+          @keyup.enter="demarrerPartie"
+          autofocus
+        />
+        <p v-if="erreurPseudo" class="error-msg">{{ erreurPseudo }}</p>
+        <div class="modal-actions">
+          <button class="primary" @click="demarrerPartie">Commencer la partie</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Modale d'interaction / énigme / fin de partie -->
+    <div v-if="partieLancee && modale.ouverte" class="overlay" @click.self="fermerModale">
+      <div class="modal-box">
+        <h3>{{ modale.titre }}</h3>
         <p v-if="modale.sousNom" class="subtitle">{{ modale.sousNom }}</p>
-        <p>{{ modale.message }}</p>
-        <p v-if="modale.indice" style="background:#f1f5f9; padding:8px; border-radius:6px;">
+        <p v-if="modale.message">{{ modale.message }}</p>
+
+        <div v-if="modale.indice" class="indice-box">
           <strong>Indice :</strong> {{ modale.indice }}
-        </p>
+        </div>
+        <div v-if="modale.direction" class="direction-box">
+          <strong>Où aller :</strong> {{ modale.direction }}
+        </div>
 
         <div v-if="modale.type === 'code_input'">
           <input
             v-model="codeSaisi"
             maxlength="4"
-            placeholder="Saisissez le code à 4 chiffres"
+            placeholder="Code à 4 chiffres"
             @keyup.enter="validerCode"
           />
           <p v-if="modale.erreur" class="error-msg">{{ modale.erreur }}</p>
-          <button class="primary" :disabled="validationEnCours" @click="validerCode">
-            {{ validationEnCours ? 'Vérification...' : 'Valider le code' }}
-          </button>
+          <div class="modal-actions">
+            <button @click="fermerModale">Annuler</button>
+            <button class="primary" :disabled="validationEnCours" @click="validerCode">
+              {{ validationEnCours ? 'Vérification...' : 'Valider' }}
+            </button>
+          </div>
         </div>
 
-        <div v-if="modale.type === 'fin'">
-          <input v-model="pseudoFinal" maxlength="60" placeholder="Votre pseudo" />
-          <button class="primary" @click="enregistrerScore">Enregistrer mon score</button>
+        <div v-else-if="modale.type === 'fin'">
+          <p v-if="scoreSauvegarde" class="success-text">
+            Score enregistré pour {{ pseudoJoueur }} !
+          </p>
+          <div class="modal-actions">
+            <button class="primary" @click="fermerModale">Voir le classement</button>
+          </div>
         </div>
 
-        <div class="modal-actions">
-          <button @click="fermerModale">Fermer</button>
+        <div v-else class="modal-actions">
+          <button class="primary" @click="fermerModale">Compris</button>
         </div>
       </div>
     </div>
@@ -145,6 +142,16 @@
   <script>
     const { createApp } = Vue;
 
+    // Destinations affichées après chaque étape (séparées des indices SQL pour éviter les répétitions)
+    const DESTINATIONS = {
+      1: 'Mairie du 4e arrondissement.',
+      2: 'Archives de Paris (19e), avec cette attestation sélectionnée.',
+      3: 'Panthéon (5e) — zoomez si le marqueur n’apparaît pas.',
+      4: 'Ministère de l’Intérieur (Place Beauvau, 8e) — zoomez si besoin.',
+      5: 'Quai d’Orsay (7e) — zoomez si le marqueur n’apparaît pas.',
+      7: 'Palais de l’Élysée (8e) pour récupérer le décret final.'
+    };
+
     createApp({
       data() {
         return {
@@ -153,15 +160,22 @@
           heatmapLayer: null,
           tricheActive: false,
           nbActivationsHeatmap: 0,
+          iconCacheBust: Date.now(),
           objetsActifs: [],
           recuperesIds: [],
+          debloquesIds: [],
           objetSelectionneId: null,
           topScores: [],
+          pseudoSaisi: '',
+          pseudoJoueur: '',
+          erreurPseudo: '',
+          partieLancee: false,
+          partieTerminee: false,
+          scoreSauvegarde: false,
           dureeSecondes: 0,
           timerId: null,
-          partieTerminee: false,
+          directionCourante: 'Préfecture de Paris (Île de la Cité).',
           codeSaisi: '',
-          pseudoFinal: '',
           validationEnCours: false,
           modale: {
             ouverte: false,
@@ -170,6 +184,7 @@
             sousNom: '',
             message: '',
             indice: '',
+            direction: '',
             erreur: '',
             objet: null
           }
@@ -184,6 +199,11 @@
           const penaliteTemps = Math.floor(this.dureeSecondes / 10) * 5;
           const penaliteTriche = this.nbActivationsHeatmap * 100;
           return Math.max(0, base - penaliteTemps - penaliteTriche);
+        },
+        tempsFormate() {
+          const m = Math.floor(this.dureeSecondes / 60);
+          const s = this.dureeSecondes % 60;
+          return m > 0 ? `${m}m ${String(s).padStart(2, '0')}s` : `${s}s`;
         }
       },
       async mounted() {
@@ -201,10 +221,6 @@
         this.markersLayer = L.layerGroup().addTo(this.map);
         this.map.on('zoomend', () => this.rendreMarqueurs());
 
-        this.timerId = setInterval(() => {
-          if (!this.partieTerminee) this.dureeSecondes += 1;
-        }, 1000);
-
         await this.chargerScores();
         await this.chargerObjetsDepart();
       },
@@ -212,6 +228,24 @@
         clearInterval(this.timerId);
       },
       methods: {
+        urlIcone(url) {
+          if (!url) return '';
+          const sep = url.includes('?') ? '&' : '?';
+          return `${url}${sep}v=${this.iconCacheBust}`;
+        },
+        demarrerPartie() {
+          const p = this.pseudoSaisi.trim();
+          if (p.length < 2) {
+            this.erreurPseudo = 'Saisissez un pseudo d’au moins 2 caractères.';
+            return;
+          }
+          this.pseudoJoueur = p;
+          this.erreurPseudo = '';
+          this.partieLancee = true;
+          this.timerId = setInterval(() => {
+            if (!this.partieTerminee) this.dureeSecondes += 1;
+          }, 1000);
+        },
         toggleHeatmap() {
           if (this.tricheActive) {
             this.heatmapLayer.addTo(this.map);
@@ -239,7 +273,7 @@
             if (zoom < obj.min_zoom_visible) continue;
 
             const icon = L.icon({
-              iconUrl: obj.icone.url,
+              iconUrl: this.urlIcone(obj.icone.url),
               iconSize: obj.icone.taille,
               iconAnchor: obj.icone.position
             });
@@ -259,24 +293,31 @@
 
             if (obj.est_final || obj.type_objet === 'final') {
               this.partieTerminee = true;
+              clearInterval(this.timerId);
+              this.directionCourante = 'Procédure terminée !';
+              await this.enregistrerScore();
               this.modale = {
                 ouverte: true,
                 type: 'fin',
-                titre: 'Défi réussi !',
-                sousNom: obj.sous_nom || '',
-                message: `Score final : ${this.scoreCourant} pts en ${this.dureeSecondes} s.`,
+                titre: 'Félicitations !',
+                sousNom: obj.nom,
+                message: `Score final : ${this.scoreCourant} pts en ${this.tempsFormate}.`,
                 indice: '',
+                direction: '',
                 erreur: '',
                 objet: obj
               };
             } else {
+              const dir = DESTINATIONS[obj.id] || '';
+              if (dir) this.directionCourante = dir;
               this.modale = {
                 ouverte: true,
                 type: 'info',
                 titre: obj.nom,
-                sousNom: obj.sous_nom || '',
-                message: obj.description || 'Objet ajouté à votre inventaire.',
+                sousNom: 'Ajouté à l’inventaire',
+                message: obj.description || '',
                 indice: '',
+                direction: dir,
                 erreur: '',
                 objet: obj
               };
@@ -285,13 +326,33 @@
           }
 
           if (obj.type_objet === 'code') {
+            const dir = DESTINATIONS[obj.id] || '';
+            if (dir) this.directionCourante = dir;
             this.modale = {
               ouverte: true,
               type: 'info',
               titre: obj.nom,
-              sousNom: obj.sous_nom || '',
-              message: 'Un code secret à 4 chiffres est à découvrir pour poursuivre votre démarche.',
-              indice: 'Indice : l’année de l’armistice de la Première Guerre mondiale.',
+              sousNom: obj.description || '',
+              message: 'Trouvez le code à 4 chiffres pour déposer votre dossier.',
+              indice: obj.indice || '',
+              direction: dir,
+              erreur: '',
+              objet: obj
+            };
+            return;
+          }
+
+          // Évite de redemander un code ou objet déjà validé
+          if (this.debloquesIds.includes(obj.id)) {
+            const dir = DESTINATIONS[obj.id] || '';
+            this.modale = {
+              ouverte: true,
+              type: 'info',
+              titre: obj.nom,
+              sousNom: 'Étape déjà validée',
+              message: '',
+              indice: '',
+              direction: dir,
               erreur: '',
               objet: obj
             };
@@ -304,42 +365,33 @@
               headers: { 'Content-Type': 'application/json' },
               body: JSON.stringify({ objet_id: this.objetSelectionneId })
             });
-            if (!res.ok) {
-              this.modale = {
-                ouverte: true,
-                type: 'info',
-                titre: obj.nom,
-                sousNom: obj.sous_nom || '',
-                message: 'Impossible de vérifier le déblocage pour le moment.',
-                indice: obj.indice || '',
-                erreur: '',
-                objet: obj
-              };
-              return;
-            }
-            const data = await res.json();
+            const data = res.ok ? await res.json() : { debloque: false };
 
             if (data.debloque && data.objet_libere) {
+              this.debloquesIds.push(obj.id);
               this.ajouterObjetSiAbsent(data.objet_libere);
+              const dir = DESTINATIONS[obj.id] || `Récupérez « ${data.objet_libere.nom} ».`;
+              this.directionCourante = dir;
               this.modale = {
                 ouverte: true,
                 type: 'info',
-                titre: 'Débloqué !',
-                sousNom: '',
-                message: `Nouvel objet disponible : ${data.objet_libere.nom}`,
+                titre: 'Étape débloquée',
+                sousNom: obj.nom,
+                message: `Nouvel objet disponible : ${data.objet_libere.nom}.`,
                 indice: '',
+                direction: dir,
                 erreur: '',
                 objet: obj
               };
             } else {
-              const requis = data.objet_requis ? data.objet_requis.nom : 'un objet spécifique';
               this.modale = {
                 ouverte: true,
                 type: 'info',
                 titre: obj.nom,
-                sousNom: obj.sous_nom || '',
-                message: `Sélectionnez dans l'inventaire : ${requis}`,
-                indice: data.indice || '',
+                sousNom: obj.description || 'Accès bloqué',
+                message: '',
+                indice: data.indice || obj.indice || '',
+                direction: 'Passez par le Panthéon (5e) si vous ne l’avez pas encore.',
                 erreur: '',
                 objet: obj
               };
@@ -353,9 +405,10 @@
               ouverte: true,
               type: 'code_input',
               titre: obj.nom,
-              sousNom: obj.sous_nom || '',
-              message: obj.description || 'Entrez le code à 4 chiffres.',
+              sousNom: obj.description || '',
+              message: '',
               indice: obj.indice || '',
+              direction: '',
               erreur: '',
               objet: obj
             };
@@ -367,7 +420,7 @@
 
           const codePropre = this.codeSaisi.trim();
           if (!/^\d{4}$/.test(codePropre)) {
-            this.modale.erreur = 'Veuillez saisir un code à 4 chiffres.';
+            this.modale.erreur = 'Saisissez exactement 4 chiffres.';
             return;
           }
 
@@ -383,23 +436,27 @@
             const data = await res.json();
 
             if (!res.ok) {
-              this.modale.erreur = data.message || 'Erreur serveur lors de la validation.';
+              this.modale.erreur = data.message || 'Erreur serveur.';
               return;
             }
 
             if (data.valide) {
+              this.debloquesIds.push(obj.id);
+              const dir = DESTINATIONS[obj.id] || '';
               if (data.objet_libere) {
                 this.ajouterObjetSiAbsent(data.objet_libere);
               }
+              if (dir) this.directionCourante = dir;
               this.modale = {
                 ouverte: true,
                 type: 'info',
-                titre: 'Code validé !',
+                titre: 'Code validé',
                 sousNom: obj.nom,
                 message: data.objet_libere
-                  ? `Nouvel objet débloqué : ${data.objet_libere.nom}`
+                  ? `Nouvel objet débloqué : ${data.objet_libere.nom}.`
                   : 'Étape validée.',
                 indice: '',
+                direction: dir,
                 erreur: '',
                 objet: obj
               };
@@ -407,7 +464,7 @@
               this.modale.erreur = data.message || 'Code incorrect.';
             }
           } catch (err) {
-            this.modale.erreur = 'Erreur réseau lors de la vérification du code.';
+            this.modale.erreur = 'Erreur réseau.';
           } finally {
             this.validationEnCours = false;
           }
@@ -419,20 +476,24 @@
           }
         },
         async enregistrerScore() {
-          if (!this.pseudoFinal.trim()) return;
-          const res = await fetch('/api/scores', {
-            method: 'POST',
-            headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify({
-              pseudo: this.pseudoFinal.trim(),
-              score: this.scoreCourant,
-              duree_secondes: this.dureeSecondes,
-              nb_activations_heatmap: this.nbActivationsHeatmap
-            })
-          });
-          if (res.ok) {
-            await this.chargerScores();
-            this.fermerModale();
+          if (!this.pseudoJoueur || this.scoreSauvegarde) return;
+          try {
+            const res = await fetch('/api/scores', {
+              method: 'POST',
+              headers: { 'Content-Type': 'application/json' },
+              body: JSON.stringify({
+                pseudo: this.pseudoJoueur,
+                score: this.scoreCourant,
+                duree_secondes: this.dureeSecondes,
+                nb_activations_heatmap: this.nbActivationsHeatmap
+              })
+            });
+            if (res.ok) {
+              this.scoreSauvegarde = true;
+              await this.chargerScores();
+            }
+          } catch (err) {
+            // Erreur réseau silencieuse sur la sauvegarde
           }
         },
         fermerModale() {

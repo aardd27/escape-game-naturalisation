@@ -1,0 +1,222 @@
+CONFIG 2026-12-20 13:59:37,657 [main][Log4J2Logger.java:210] : Logging policy: Log4J2
+DEBUG 2026-12-20 13:59:37,662 [main][Log4J2Logger.java:215] : Extension lookup 'EntityResolverProvider', prior to bean geoserverExtensions initialisation.
+DEBUG 2026-12-20 13:59:37,663 [main][Log4J2Logger.java:215] : Extension lookup 'EntityResolverProvider', but provided ApplicationContext is unset.
+DEBUG 2026-12-20 13:59:37,663 [main][Log4J2Logger.java:215] : Extension lookup 'ExtensionFilter', but provided ApplicationContext is unset.
+DEBUG 2026-12-20 13:59:37,669 [main][Log4J2Logger.java:215] : Extension lookup 'ExtensionProvider', but provided ApplicationContext is unset.
+DEBUG 2026-12-20 13:59:37,669 [main][Log4J2Logger.java:215] : Extension lookup 'ExtensionFilter', but provided ApplicationContext is unset.
+CONFIG 2026-12-20 13:59:37,712 [main][Log4J2Logger.java:184] : Factory implementations for category GridCoverageFactory:
+  org.geotools.coverage.grid.GridCoverageFactory
+CONFIG 2026-12-20 13:59:37,806 [main][Log4J2Logger.java:184] : Factory implementations for category FilterFactory:
+  org.geotools.filter.FilterFactoryImpl
+CONFIG 2026-12-20 13:59:37,813 [main][Log4J2Logger.java:184] : Factory implementations for category StyleFactory:
+  org.geotools.styling.StyleFactoryImpl
+CONFIG 2026-12-20 13:59:37,815 [main][Log4J2Logger.java:184] : Factory implementations for category FeatureFactory:
+  org.geotools.feature.LenientFeatureFactoryImpl
+  org.geotools.feature.ValidatingFeatureFactoryImpl
+DEBUG 2026-12-20 13:59:37,973 [main][Log4J2Logger.java:215] : Extension lookup 'XStreamPersisterInitializer', prior to bean geoserverExtensions initialisation.
+DEBUG 2026-12-20 13:59:37,973 [main][Log4J2Logger.java:215] : Extension lookup 'ExtensionFilter', prior to bean geoserverExtensions initialisation.
+DEBUG 2026-12-20 13:59:37,973 [main][Log4J2Logger.java:215] : Extension lookup 'ExtensionProvider', but provided ApplicationContext is unset.
+DEBUG 2026-12-20 13:59:37,974 [main][Log4J2Logger.java:215] : Extension lookup 'ExtensionFilter', but provided ApplicationContext is unset.
+DEBUG 2026-12-20 13:59:37,987 [main][Log4J2Logger.java:215] : CONFIGURING GEOSERVER LOGGING -------------------------
+20 Dec 13:59:38 CONFIG [geoserver.logging] - Log4j 2 configuration set to DEFAULT_LOGGING.xml
+20 Dec 13:59:38 WARN   [geoserver.logging] - The logging location can be set using GEOSERVER_LOG_LOCATION property
+20 Dec 13:59:39 CONFIG [org.geoserver] - GeoServer configuration lock is enabled
+20 Dec 13:59:39 CONFIG [gwc.config] - Will look for 'geowebcache.xml' in directory '/opt/geoserver/data_dir/gwc'.
+20 Dec 13:59:39 CONFIG [gwc.config] - Create configuration file '/opt/geoserver/data_dir/gwc/geowebcache.xml' from template jar:file:/usr/local/tomcat/webapps/geoserver/WEB-INF/lib/gwc-core-2.0.2.jar!/geowebcache_empty.xml
+20 Dec 13:59:39 CONFIG [config.XMLConfiguration] - Updating configuration to 2.0.0
+20 Dec 13:59:40 CONFIG [geoserver.config] - Loading catalog /opt/geoserver/data_dir
+20 Dec 13:59:40 WARN   [config.datadir] - Configured parallelism is invalid: GEOSERVER_DATA_DIR_LOADER_THREADS=0, using default of 10
+20 Dec 13:59:40 CONFIG [config.datadir] - Catalog and configuration loader uses 10 threads out of 10 available cores.
+20 Dec 13:59:40 INFO   [geoserver.config] - Read Catalog in 63.29 ms : workspaces: 0, namespaces: 0, styles: 5, stores: 0, resources: 0, layers: 0, layer groups: 0.
+20 Dec 13:59:40 CONFIG [config.XMLConfiguration] - Initializing GridSets from /opt/geoserver/data_dir/gwc
+20 Dec 13:59:40 CONFIG [config.XMLConfiguration] - Initializing layers from /opt/geoserver/data_dir/gwc
+20 Dec 13:59:40 CONFIG [gwc.layer] - Initializing GWC configuration based on GeoServer's Catalog
+20 Dec 13:59:40 CONFIG [gwc.layer] - GeoServer TileLayer store base directory is: gwc-layers
+20 Dec 13:59:40 CONFIG [gwc.layer] - Loading tile layers from gwc-layers
+20 Dec 13:59:40 CONFIG [gwc.layer] - Loaded 0 tile layers in 770.7 μs
+20 Dec 13:59:40 CONFIG [storage.BlobStoreAggregator] - BlobStoreConfiguration /opt/geoserver/data_dir/gwc contained no blob store infos.
+20 Dec 13:59:40 CONFIG [storage.DefaultStorageFinder] - Found system environment variable GEOWEBCACHE_CACHE_DIR set to /opt/geoserver/data_dir/gwc, using it as the default prefix.
+20 Dec 13:59:40 CONFIG [geowebcache.GeoWebCacheDispatcher] - Invoked setServletPrefix(gwc)
+20 Dec 13:59:40 CONFIG [wms.WMSService] - Will NOT recombine tiles for non-tiling clients.
+20 Dec 13:59:40 CONFIG [wms.WMSService] - Will proxy requests to backend that are not getmap or getcapabilities.
+20 Dec 13:59:40 WARN   [codec.ImageEncoderImpl] - Preferred SPI not found, using the first available one: com.sun.imageio.plugins.tiff.TIFFImageWriterSpi
+20 Dec 13:59:40 CONFIG [config.datadir] - Loading GeoServer config...
+20 Dec 13:59:40 CONFIG [config.datadir] - Loaded service 'WMTSInfoImpl-75bf11e1:1a293c04116:-7ffb', enabled
+20 Dec 13:59:40 CONFIG [config.datadir] - Loaded service 'WCSInfoImpl-75bf11e1:1a293c04116:-7ffa', enabled
+20 Dec 13:59:40 CONFIG [config.datadir] - Loaded service 'WFSInfoImpl-75bf11e1:1a293c04116:-7ff9', enabled
+20 Dec 13:59:40 CONFIG [config.datadir] - Loaded service 'WMSInfoImpl-75bf11e1:1a293c04116:-7ff8', enabled
+20 Dec 13:59:40 CONFIG [config.datadir] - Loaded service 'csw', enabled
+20 Dec 13:59:40 CONFIG [config.datadir] - Loaded service 'WPSInfoImpl-75bf11e1:1a293c04116:-7ff7', enabled
+20 Dec 13:59:40 WARN   [config.datadir] - Configured parallelism is invalid: GEOSERVER_DATA_DIR_LOADER_THREADS=0, using default of 10
+20 Dec 13:59:40 CONFIG [config.datadir] - Catalog and configuration loader uses 10 threads out of 10 available cores.
+20 Dec 13:59:40 CONFIG [config.datadir] - Loading workspace services and settings...
+20 Dec 13:59:40 CONFIG [config.datadir] - GeoServer config (settings and services) loaded in 57.20 ms
+20 Dec 13:59:40 CONFIG [gwc.config] - Initializing GeoServer specific GWC configuration from gwc-gs.xml
+20 Dec 13:59:40 CONFIG [gwc.config] - Will look for 'geowebcache-diskquota.xml' in directory '/opt/geoserver/data_dir/gwc'.
+20 Dec 13:59:40 CONFIG [gwc.config] - Will look for 'geowebcache-diskquota-jdbc.xml' in directory '/opt/geoserver/data_dir/gwc'.
+20 Dec 13:59:40 CONFIG [diskquota.ConfigLoader] - Quota config is: /opt/geoserver/data_dir/gwc/geowebcache-diskquota.xml
+20 Dec 13:59:40 INFO   [flow.config] - Loaded control-flow rule: ows.global=100
+20 Dec 13:59:40 INFO   [flow.config] - Loaded control-flow rule: ows.wms.getmap=10
+20 Dec 13:59:40 INFO   [flow.config] - Loaded control-flow rule: ows.wfs.getfeature.application/msexcel=4
+20 Dec 13:59:40 INFO   [flow.config] - Loaded control-flow rule: user=6
+20 Dec 13:59:40 INFO   [flow.config] - Loaded control-flow rule: ows.gwc=16
+20 Dec 13:59:40 INFO   [flow.config] - Loaded control-flow rule: user.ows.wps.execute=1000/d;30s
+20 Dec 13:59:40 INFO   [flow.config] - Loaded control-flow rule: user.ows.wms.getmap=30/s
+20 Dec 13:59:40 INFO   [flow.config] - Loaded control-flow rule: ip=10
+20 Dec 13:59:40 CONFIG [geoserver.flow] - Control-flow active with 8 flow controllers
+20 Dec 13:59:40 INFO   [geoserver.gwc] - Registered meta-tiling MIME type: application/json;type=topojson
+20 Dec 13:59:40 INFO   [geoserver.gwc] - Registered meta-tiling MIME type: application/json;type=geojson
+20 Dec 13:59:40 INFO   [geoserver.gwc] - Registered meta-tiling MIME type: application/vnd.mapbox-vector-tile
+20 Dec 13:59:40 CONFIG [geoserver.security] - AuthenticationCache Initialized with 1000 Max Entries, 300 seconds idle time, 600 seconds time to live and 3 concurrency level
+20 Dec 13:59:40 CONFIG [geoserver.security] - AuthenticationCache Eviction Task created to run every 600 seconds
+20 Dec 13:59:41 INFO   [rest.security] - Authentication provider allow-list active from defaults: 12 entries (12 exact, 0 prefix)
+20 Dec 13:59:41 INFO   [rest.security] - Authentication provider allow-list entries: [org.geoserver.security.WebServiceBodyResponseSecurityProvider, org.geoserver.security.ldap.LDAPSecurityServiceConfig, org.geoserver.security.WebServiceBodyResponseSecurityProviderConfig, org.geoserver.security.auth.web.WebAuthenticationConfig, org.geoserver.security.config.UsernamePasswordAuthenticationProviderConfig, org.geoserver.geoserver.authentication.auth.GeoFenceAuthenticationProviderConfig, org.geoserver.security.auth.UsernamePasswordAuthenticationProvider, org.geoserver.security.ldap.LDAPAuthenticationProvider, org.geoserver.security.jdbc.JDBCConnectAuthProvider, org.geoserver.geoserver.authentication.auth.GeoFenceAuthenticationProvider, org.geoserver.security.auth.web.WebServiceAuthenticationProvider, org.geoserver.security.jdbc.config.JDBCConnectAuthProviderConfig]
+20 Dec 13:59:41 WARN   [turbojpeg.TurboJPEGMapResponse] - The turbo jpeg encoder is available for usage
+20 Dec 13:59:42 INFO   [geoserver.monitor] - Monitor extension enabled
+20 Dec 13:59:42 CONFIG [geoserver.wps] - Found 7 bindable processes in GeoServer specific processes
+20 Dec 13:59:42 CONFIG [geoserver.wps] - Found 89 bindable processes in Deprecated processes
+20 Dec 13:59:42 CONFIG [geoserver.wps] - Blacklisting process vec:GroupCandidateSelection as the input groupingAttributes of type class java.lang.Object cannot be handled
+20 Dec 13:59:42 CONFIG [geoserver.wps] - Found 31 bindable processes in Vector processes
+20 Dec 13:59:43 CONFIG [geoserver.wps] - Blacklisting process ras:ConvolveCoverage as the input kernel of type class org.eclipse.imagen.KernelImageN cannot be handled
+20 Dec 13:59:43 CONFIG [geoserver.wps] - Blacklisting process ras:RasterZonalStatistics2 as the input zones of type class java.lang.Object cannot be handled
+20 Dec 13:59:43 CONFIG [geoserver.wps] - Blacklisting process ras:RasterZonalStatistics2 as the input rangeData of type class java.lang.Object cannot be handled
+20 Dec 13:59:43 CONFIG [geoserver.wps] - Blacklisting process ras:RasterZonalStatistics2 as the output zonal statistics of type interface java.util.List cannot be handled
+20 Dec 13:59:43 CONFIG [geoserver.wps] - Found 18 bindable processes in Raster processes
+20 Dec 13:59:43 CONFIG [geoserver.wps] - Found 48 bindable processes in Geometry processes
+20 Dec 13:59:43 CONFIG [geoserver.wps] - Found 1 bindable processes in PolygonLabelProcess
+20 Dec 13:59:43 CONFIG [geoserver.wps] - Found 1 bindable processes in geo
+20 Dec 13:59:43 CONFIG [geoserver.wps] - Found 1 bindable processes in geo
+20 Dec 13:59:43 CONFIG [diskquota.ConfigLoader] - Quota config is: /opt/geoserver/data_dir/gwc/geowebcache-diskquota.xml
+20 Dec 13:59:43 CONFIG [diskquota.DiskQuotaMonitor] - Setting up disk quota periodic enforcement task
+20 Dec 13:59:43 CONFIG [diskquota.DiskQuotaMonitor] - 0 layers configured with their own quotas. 
+20 Dec 13:59:43 CONFIG [diskquota.DiskQuotaMonitor] - 0 layers attached to global quota 20.0 GB
+20 Dec 13:59:43 CONFIG [diskquota.DiskQuotaMonitor] - Disk quota periodic enforcement task set up every 5 SECONDS
+20 Dec 13:59:43 CONFIG [geoserver.security] - Start security migration from version 2.1 to 2.6
+20 Dec 13:59:43 INFO   [geoserver.security] - Strong cryptography is available
+20 Dec 13:59:43 CONFIG [geoserver.security] - Start reloading user/groups for service named default
+20 Dec 13:59:43 CONFIG [geoserver.security] - Reloading user/groups successful for service named default
+20 Dec 13:59:43 INFO   [geoserver.security] - Start encrypting configuration passwords using strongPbePasswordEncoder
+20 Dec 13:59:43 INFO   [geoserver.security] - End encrypting configuration passwords
+20 Dec 13:59:43 CONFIG [geoserver.security] - End security migration check, current version is 2.6 (previous was 2.1)
+20 Dec 13:59:43 CONFIG [geoserver.security] - Start reloading user/groups for service named default
+20 Dec 13:59:43 CONFIG [geoserver.security] - Reloading user/groups successful for service named default
+20 Dec 13:59:43 INFO   [config.XMLConfiguration] - Wrote configuration to /opt/geoserver/data_dir/gwc
+20 Dec 14:01:24 INFO   [geoserver.wms] - 
+Request: getServiceInfo
+20 Dec 14:01:24 ERROR  [geoserver.ows] - 
+org.geoserver.platform.ServiceException: Could not find layer objet
+	at org.geoserver.wms.map.GetMapKvpRequestReader.parseLayers(GetMapKvpRequestReader.java:1453)
+	at org.geoserver.wms.map.GetMapKvpRequestReader.read(GetMapKvpRequestReader.java:353)
+	at org.geoserver.wms.map.GetMapKvpRequestReader.read(GetMapKvpRequestReader.java:112)
+	at org.geoserver.ows.Dispatcher.parseRequestKVP(Dispatcher.java:1606)
+	at org.geoserver.ows.Dispatcher.dispatch(Dispatcher.java:849)
+	at org.geoserver.ows.Dispatcher.handleRequestInternal(Dispatcher.java:267)
+	at org.springframework.web.servlet.mvc.AbstractController.handleRequest(AbstractController.java:177)
+	at org.springframework.web.servlet.mvc.SimpleControllerHandlerAdapter.handle(SimpleControllerHandlerAdapter.java:49)
+	at org.springframework.web.servlet.DispatcherServlet.doDispatch(DispatcherServlet.java:963)
+	at org.springframework.web.servlet.DispatcherServlet.doService(DispatcherServlet.java:866)
+	at org.springframework.web.servlet.FrameworkServlet.processRequest(FrameworkServlet.java:1000)
+	at org.springframework.web.servlet.FrameworkServlet.doGet(FrameworkServlet.java:892)
+	at jakarta.servlet.http.HttpServlet.service(HttpServlet.java:637)
+	at org.springframework.web.servlet.FrameworkServlet.service(FrameworkServlet.java:874)
+	at jakarta.servlet.http.HttpServlet.service(HttpServlet.java:725)
+	at org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:132)
+	at org.apache.tomcat.websocket.server.WsFilter.doFilter(WsFilter.java:59)
+	at org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:111)
+	at org.apache.catalina.filters.CorsFilter.handleNonCORS(CorsFilter.java:337)
+	at org.apache.catalina.filters.CorsFilter.doFilter(CorsFilter.java:164)
+	at org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:111)
+	at org.apache.catalina.filters.HttpHeaderSecurityFilter.doFilter(HttpHeaderSecurityFilter.java:125)
+	at org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:111)
+	at org.geoserver.filters.ThreadLocalsCleanupFilter.doFilter(ThreadLocalsCleanupFilter.java:28)
+	at org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:111)
+	at org.geoserver.filters.SpringDelegatingFilter$Chain.doFilter(SpringDelegatingFilter.java:70)
+	at org.geoserver.monitor.MonitorFilter.doFilter(MonitorFilter.java:157)
+	at org.geoserver.filters.SpringDelegatingFilter$Chain.doFilter(SpringDelegatingFilter.java:67)
+	at org.geoserver.flow.controller.IpBlacklistFilter.doFilter(IpBlacklistFilter.java:87)
+	at org.geoserver.filters.SpringDelegatingFilter$Chain.doFilter(SpringDelegatingFilter.java:67)
+	at org.geoserver.rest.SuffixStripFilter.doFilterInternal(SuffixStripFilter.java:79)
+	at org.springframework.web.filter.OncePerRequestFilter.doFilter(OncePerRequestFilter.java:116)
+	at org.geoserver.filters.SpringDelegatingFilter$Chain.doFilter(SpringDelegatingFilter.java:67)
+	at org.geoserver.ows.HTTPHeadersCollector.doFilter(HTTPHeadersCollector.java:48)
+	at org.geoserver.filters.SpringDelegatingFilter$Chain.doFilter(SpringDelegatingFilter.java:67)
+	at org.geoserver.filters.HTTPMethodFilter.doFilter(HTTPMethodFilter.java:34)
+	at org.geoserver.filters.SpringDelegatingFilter$Chain.doFilter(SpringDelegatingFilter.java:67)
+	at org.geoserver.filters.LoggingFilter.doFilter(LoggingFilter.java:180)
+	at org.geoserver.filters.SpringDelegatingFilter$Chain.doFilter(SpringDelegatingFilter.java:67)
+	at org.geoserver.filters.SpringDelegatingFilter.doFilter(SpringDelegatingFilter.java:41)
+	at org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:111)
+	at org.geoserver.platform.AdvancedDispatchFilter.doFilter(AdvancedDispatchFilter.java:39)
+	at org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:111)
+	at org.springframework.security.web.FilterChainProxy.lambda$doFilterInternal$2(FilterChainProxy.java:235)
+	at org.springframework.security.web.FilterChainProxy$VirtualFilterChain.doFilter(FilterChainProxy.java:376)
+	at org.geoserver.security.filter.GeoServerCompositeFilter$NestedFilterChain.doFilter(GeoServerCompositeFilter.java:67)
+	at org.springframework.security.web.access.intercept.AuthorizationFilter.doFilter(AuthorizationFilter.java:101)
+	at org.geoserver.security.filter.GeoServerCompositeFilter$NestedFilterChain.doFilter(GeoServerCompositeFilter.java:71)
+	at org.geoserver.security.filter.GeoServerCompositeFilter.doFilter(GeoServerCompositeFilter.java:88)
+	at org.springframework.security.web.FilterChainProxy$VirtualFilterChain.doFilter(FilterChainProxy.java:385)
+	at org.geoserver.security.filter.GeoServerCompositeFilter$NestedFilterChain.doFilter(GeoServerCompositeFilter.java:67)
+	at org.springframework.security.web.access.ExceptionTranslationFilter.doFilter(ExceptionTranslationFilter.java:126)
+	at org.springframework.security.web.access.ExceptionTranslationFilter.doFilter(ExceptionTranslationFilter.java:120)
+	at org.geoserver.security.filter.GeoServerCompositeFilter$NestedFilterChain.doFilter(GeoServerCompositeFilter.java:71)
+	at org.geoserver.security.filter.GeoServerCompositeFilter.doFilter(GeoServerCompositeFilter.java:88)
+	at org.springframework.security.web.FilterChainProxy$VirtualFilterChain.doFilter(FilterChainProxy.java:385)
+	at org.geoserver.security.filter.GeoServerAnonymousAuthenticationFilter.doFilter(GeoServerAnonymousAuthenticationFilter.java:52)
+	at org.springframework.security.web.FilterChainProxy$VirtualFilterChain.doFilter(FilterChainProxy.java:385)
+	at org.geoserver.security.filter.GeoServerCompositeFilter$NestedFilterChain.doFilter(GeoServerCompositeFilter.java:67)
+	at org.springframework.security.web.authentication.www.BasicAuthenticationFilter.doFilterInternal(BasicAuthenticationFilter.java:198)
+	at org.springframework.web.filter.OncePerRequestFilter.doFilter(OncePerRequestFilter.java:116)
+	at org.geoserver.security.filter.GeoServerCompositeFilter$NestedFilterChain.doFilter(GeoServerCompositeFilter.java:71)
+	at org.geoserver.security.filter.GeoServerCompositeFilter.doFilter(GeoServerCompositeFilter.java:88)
+	at org.geoserver.security.filter.GeoServerBasicAuthenticationFilter.doFilter(GeoServerBasicAuthenticationFilter.java:80)
+	at org.springframework.security.web.FilterChainProxy$VirtualFilterChain.doFilter(FilterChainProxy.java:385)
+	at org.geoserver.security.filter.GeoServerCompositeFilter$NestedFilterChain.doFilter(GeoServerCompositeFilter.java:67)
+	at org.geoserver.security.filter.GeoServerSecurityContextPersistenceFilter$1.doFilterInternal(GeoServerSecurityContextPersistenceFilter.java:66)
+	at org.springframework.web.filter.OncePerRequestFilter.doFilter(OncePerRequestFilter.java:116)
+	at org.geoserver.security.filter.GeoServerCompositeFilter$NestedFilterChain.doFilter(GeoServerCompositeFilter.java:71)
+	at org.geoserver.security.filter.GeoServerCompositeFilter.doFilter(GeoServerCompositeFilter.java:88)
+	at org.springframework.security.web.FilterChainProxy$VirtualFilterChain.doFilter(FilterChainProxy.java:385)
+	at org.springframework.security.web.FilterChainProxy.doFilterInternal(FilterChainProxy.java:237)
+	at org.springframework.security.web.FilterChainProxy.doFilter(FilterChainProxy.java:195)
+	at org.geoserver.security.GeoServerSecurityFilterChainProxy.doFilter(GeoServerSecurityFilterChainProxy.java:139)
+	at org.springframework.web.filter.DelegatingFilterProxy.invokeDelegate(DelegatingFilterProxy.java:355)
+	at org.springframework.web.filter.DelegatingFilterProxy.doFilter(DelegatingFilterProxy.java:272)
+	at org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:111)
+	at org.geoserver.filters.SecurityHeadersFilter.doFilter(SecurityHeadersFilter.java:116)
+	at org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:111)
+	at org.geoserver.filters.GZIPFilter.doFilter(GZIPFilter.java:52)
+	at org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:111)
+	at org.geoserver.filters.SessionDebugFilter.doFilter(SessionDebugFilter.java:47)
+	at org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:111)
+	at org.geoserver.filters.FlushSafeFilter.doFilter(FlushSafeFilter.java:41)
+	at org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:111)
+	at org.geoserver.filters.RemoteIpFilter.doFilter(RemoteIpFilter.java:79)
+	at org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:111)
+	at org.springframework.web.filter.CharacterEncodingFilter.doFilterInternal(CharacterEncodingFilter.java:199)
+	at org.springframework.web.filter.OncePerRequestFilter.doFilter(OncePerRequestFilter.java:116)
+	at org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:111)
+	at org.apache.catalina.core.StandardWrapperValve.invoke(StandardWrapperValve.java:164)
+	at org.apache.catalina.core.StandardContextValve.invoke(StandardContextValve.java:77)
+	at org.apache.catalina.authenticator.AuthenticatorBase.invoke(AuthenticatorBase.java:540)
+	at org.apache.catalina.core.StandardHostValve.invoke(StandardHostValve.java:118)
+	at org.apache.catalina.valves.ErrorReportValve.invoke(ErrorReportValve.java:86)
+	at org.apache.catalina.valves.AbstractAccessLogValve.invoke(AbstractAccessLogValve.java:782)
+	at org.apache.catalina.core.StandardEngineValve.invoke(StandardEngineValve.java:71)
+	at org.apache.catalina.connector.CoyoteAdapter.service(CoyoteAdapter.java:348)
+	at org.apache.coyote.http11.Http11Processor.service(Http11Processor.java:426)
+	at org.apache.coyote.AbstractProcessorLight.process(AbstractProcessorLight.java:71)
+	at org.apache.coyote.AbstractProtocol$ConnectionHandler.process(AbstractProtocol.java:1330)
+	at org.apache.tomcat.util.net.NioEndpoint$SocketProcessor.doRun(NioEndpoint.java:2203)
+	at org.apache.tomcat.util.net.SocketProcessorBase.run(SocketProcessorBase.java:74)
+	at org.apache.tomcat.util.threads.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:995)
+	at org.apache.tomcat.util.threads.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:481)
+	at org.apache.tomcat.util.threads.TaskThread$WrappingRunnable.run(TaskThread.java:74)
+	at java.base/java.lang.Thread.run(Thread.java:1583)
+20 Dec 14:11:18 CONFIG [gwc.layer] - GeoServer TileLayer store base directory is: gwc-layers
+20 Dec 14:11:18 CONFIG [gwc.layer] - Loading tile layers from gwc-layers
+20 Dec 14:11:18 CONFIG [gwc.layer] - Loaded 0 tile layers in 863.3 μs
+20 Dec 14:11:18 CONFIG [gwc.layer] - GeoServer TileLayer store base directory is: gwc-layers
+20 Dec 14:11:18 CONFIG [gwc.layer] - Loading tile layers from gwc-layers
+20 Dec 14:11:18 CONFIG [gwc.layer] - Loaded 0 tile layers in 794.1 μs
+20 Dec 14:11:18 INFO   [jdbc.JDBCQuotaStore] - Closing up the JDBC quota store 
+20 Dec 14:11:18 INFO   [geoserver.logging] - Beginning GeoServer cleanup sequence

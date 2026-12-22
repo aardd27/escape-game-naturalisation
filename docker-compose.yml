@@ -40,6 +40,7 @@ services:
       - "8080:8080"
     volumes:
       - geoserver_data:/opt/geoserver/data_dir
+      - ./geoserver/workspaces:/opt/geoserver/data_dir/workspaces
 
   gdal:
     image: ghcr.io/osgeo/gdal:alpine-small-latest
